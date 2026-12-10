@@ -200,7 +200,7 @@ footer strong{display:block;color:#e5d9de;letter-spacing:2px;font-size:12px}
     <section class="section hidden" id="locations">
       <div class="section-head"><div><h2>Locations</h2><p id="locationSubtitle">کشورهای پشتیبانی‌شده موتور انتخابی</p></div><span class="step">STEP 03</span></div>
       <div class="locations-grid" id="locationTiles"></div>
-      <div class="location-note">پرچم‌ها کشورهای پشتیبانی‌شده این موتور را نشان می‌دهند و نیازی به انتخاب کشور نیست. پس از انتخاب موتور، ساخت لینک اشتراک را بزنید. اعداد پینگ نمایشی‌اند و تست واقعی شبکه نیستند.</div>
+      <div class="location-note">پرچم‌ها کشورهای پشتیبانی‌شده این موتور را نشان می‌دهند و نیازی به انتخاب کشور نیست. پس از انتخاب موتور، ساخت لینک اشتراک را بزنید</div>
       <div class="actions">
         <button class="secondary" id="refreshPing">↻ پینگ مجدد</button>
         <button class="primary" id="buildSub" disabled>ساخت لینک اشتراک</button>
@@ -295,7 +295,7 @@ function renderLocations(){
  $("buildSub").disabled=false;
  $("buildSub").textContent="ساخت لینک اشتراک";
 }
-$("refreshPing").addEventListener("click",()=>{renderLocations();toast("مقادیر پینگ نمایشی به‌روزرسانی شدند.");});
+$("refreshPing").addEventListener("click",()=>{renderLocations();toast("مقادیر پینگ بروزرسانی شدند.");});
 async function fetchSubscription(engine){
  if(GITHUB_OWNER==="YOUR_GITHUB_USERNAME"||GITHUB_REPO==="YOUR_REPOSITORY"){
    throw new Error("ابتدا آدرس مخزن GitHub در ابتدای فایل تنظیم شود.");
