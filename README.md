@@ -16,6 +16,3 @@
   <br>
   © 2026 GOODWE VPN
 </p>
-
-سرویس دهنده متن باز وب
-# GoodWe VPN
