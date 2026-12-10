@@ -1,5 +1,5 @@
 
-<h2 align="center">🔴 GOODWE VPN Dashboard</h2>
+<h2 align="center">GoodWe VPN Dashboard</h2>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/goodwevpn/gwe/main/assets/IMG_20261211_000240.jpg" width="49%">
@@ -14,5 +14,5 @@
 <p align="center">
   <b>GOODWE VPN | Secure Connection Platform</b>
   <br>
-  © 2026 GOODWE VPN
+  © Copyright 2026 GOODWE VPN
 </p>
