@@ -1,4 +1,21 @@
-[picture 0](https://raw.githubusercontent.com/goodwevpn/gwe/refs/heads/main/assets/IMG_20261211_000240.jpg)
+
+<h2 align="center">GOODWE VPN Dashboard</h2>
+
+<p align="center">
+  <img src="assets/locations.jpg" width="49%" />
+  <img src="assets/engine.jpg" width="49%" />
+</p>
+
+<p align="center">
+  <img src="assets/about.jpg" width="49%" />
+  <img src="assets/databases.jpg" width="49%" />
+</p>
+
+<p align="center">
+  <b>GOODWE VPN | Secure Connection Platform</b>
+</p>
+
+
 
 سرویس دهنده متن باز وب
 # GoodWe VPN
