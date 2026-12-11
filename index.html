@@ -130,10 +130,10 @@ footer strong{display:block;color:#e5d9de;letter-spacing:2px;font-size:12px}
 .info-row .rightval{direction:rtl;text-align:right}
 .modal-actions{display:flex;gap:10px;margin-top:18px}
 .modal-actions button{flex:1}
-.greeting{position:fixed;inset:0;z-index:100;background:#08080b;display:grid;place-items:center;transition:opacity .35s,visibility .35s}
+.greeting{position:fixed;inset:0;z-index:100;background:transparent;display:grid;place-items:center;transition:opacity .35s,visibility .35s;pointer-events:none}
 .greeting.out{opacity:0;visibility:hidden}
-.greet-inner{text-align:center;animation:greetpop .7s cubic-bezier(.2,.8,.2,1) both}
-.greet-video{display:block;width:190px;height:190px;max-width:70vw;object-fit:cover;border-radius:24px;margin:0 auto;box-shadow:0 12px 34px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14)}
+.greet-inner{text-align:center;animation:greetpop .7s cubic-bezier(.2,.8,.2,1) both;display:grid;place-items:center}
+.greet-hi{display:block;width:52px;height:52px;object-fit:contain;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:transparent}
 .mobile-menu{display:none}
 @media(max-width:850px){\n  body{padding-bottom:54px}
  .topbar{padding:15px 15px 8px;align-items:flex-start}
@@ -168,10 +168,7 @@ footer strong{display:block;color:#e5d9de;letter-spacing:2px;font-size:12px}
 </head>
 <body>
 <div class="greeting" id="greeting"><div class="greet-inner">
-  <video class="greet-video" autoplay muted loop playsinline preload="auto" aria-label="ویدیوی خوش‌آمدگویی">
-    <source src="./assets/output.mp4" type="video/mp4">
-  </video>
-  <div class="greet-text">WELCOME TO GOODWE VPN</div>
+  <img class="greet-hi" src="./assets/hi-transparent.gif" alt="HI" aria-label="خوش‌آمدگویی">
 </div></div>
 
 <header class="topbar">
