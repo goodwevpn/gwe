@@ -14,5 +14,5 @@
 <p align="center">
   <b>GOODWE VPN | Secure Connection Platform</b>
   <br>
-  © Copyright 2026 GOODWE VPN
+  © copyright 2026 GOODWE VPN
 </p>
