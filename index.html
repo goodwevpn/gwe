@@ -130,10 +130,11 @@ footer strong{display:block;color:#e5d9de;letter-spacing:2px;font-size:12px}
 .info-row .rightval{direction:rtl;text-align:right}
 .modal-actions{display:flex;gap:10px;margin-top:18px}
 .modal-actions button{flex:1}
-.greeting{position:fixed;inset:0;z-index:100;background:transparent;display:grid;place-items:center;transition:opacity .35s,visibility .35s;pointer-events:none}
+.greeting{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#26070ee8 0%,#10070beF 48%,#050407f5 100%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;place-items:center;transition:opacity .35s,visibility .35s;pointer-events:auto;padding:20px}
 .greeting.out{opacity:0;visibility:hidden}
-.greet-inner{text-align:center;animation:greetpop .7s cubic-bezier(.2,.8,.2,1) both;display:grid;place-items:center}
-.greet-hi{display:block;width:52px;height:52px;object-fit:contain;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:transparent}
+.greet-inner{width:min(270px,82vw);min-height:220px;padding:24px 20px;text-align:center;animation:greetpop .7s cubic-bezier(.2,.8,.2,1) both;display:grid;place-items:center;align-content:center;gap:12px;border:1px solid #ff365566;border-radius:26px;background:linear-gradient(145deg,#1c1018f5,#09080df5 72%);box-shadow:0 24px 90px #000c,0 0 42px #f3294524}
+.greet-hi{display:block;width:160px;height:160px;max-width:65vw;object-fit:contain;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:transparent}
+.greet-caption{font-size:10px;font-weight:800;letter-spacing:3px;color:#ff7188;text-shadow:0 0 18px #f3294577}
 .mobile-menu{display:none}
 @media(max-width:850px){\n  body{padding-bottom:54px}
  .topbar{padding:15px 15px 8px;align-items:flex-start}
@@ -169,6 +170,7 @@ footer strong{display:block;color:#e5d9de;letter-spacing:2px;font-size:12px}
 <body>
 <div class="greeting" id="greeting"><div class="greet-inner">
   <img class="greet-hi" src="./assets/hi-transparent.gif" alt="HI" aria-label="خوش‌آمدگویی">
+  <div class="greet-caption">GOODWE VPN</div>
 </div></div>
 
 <header class="topbar">
@@ -467,7 +469,7 @@ async function measureNetwork(){
 }
 renderDatabases();updateIranTime();setInterval(updateIranTime,1000);loadIp();
 measureNetwork();
-setTimeout(()=>$("greeting").classList.add("out"),5000);
+setTimeout(()=>$("greeting").classList.add("out"),2000);
 </script>
 </body>
 </html>
