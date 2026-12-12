@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/goodwevpn/gwe/main/assets/hi-transparent.gif" width="160" alt="HI">
+  <p align="center">
+  <img src="assets/goodwe-banner.png" width="100%" alt="GOODWE VPN">
 </p>
 
 **Screenshots WEB**
