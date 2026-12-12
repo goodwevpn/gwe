@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10090c">
+<title>GOODWE VPN | 3.1.4</title>
+<style>
+:root{
+  --bg:#09090c;--panel:rgba(22,18,22,.78);--panel2:rgba(34,22,27,.76);
+  --red:#f32945;--red2:#a80e2c;--text:#f7f2f3;--muted:#a99da2;
+  --line:rgba(255,255,255,.09);--shadow:0 20px 60px rgba(0,0,0,.34);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--text);font-family:Tahoma,Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 12% 18%,rgba(220,18,55,.23),transparent 38%),
+ radial-gradient(ellipse at 86% 54%,rgba(130,12,35,.18),transparent 35%),
+ linear-gradient(135deg,#08080b 0%,#1b080e 48%,#08080b 100%);
+ background-attachment:fixed;overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(115deg,rgba(230,20,55,.10),transparent 35%,rgba(0,0,0,.25) 70%,rgba(230,20,55,.08));
+ background-size:180% 180%;animation:bgshift 14s ease-in-out infinite alternate}
+@keyframes bgshift{from{background-position:0% 0%}to{background-position:100% 100%}}
+button,a{font:inherit}
+button{cursor:pointer}
+.topbar{max-width:1440px;margin:auto;padding:22px 26px 10px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}
+.brand-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#ff3855,#870c27);box-shadow:0 8px 26px #e51c3e44;font-size:23px;font-weight:900}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
+.header-info{display:flex;gap:10px;align-items:stretch}
+.info-chip{background:rgba(15,13,16,.72);border:1px solid var(--line);border-radius:13px;padding:10px 13px;min-width:190px;backdrop-filter:blur(16px)}
+.info-chip .cap{font-size:10px;color:var(--muted);margin-bottom:6px}
+.info-chip .value{font-size:12px;line-height:1.8;font-weight:700;direction:rtl}
+.ip-flag{width:25px;height:17px;object-fit:cover;border-radius:3px;vertical-align:middle;box-shadow:0 1px 5px #0008}.ipline{display:flex;align-items:center;gap:7px;direction:ltr;justify-content:flex-start;white-space:nowrap}.ipline .ip-address{direction:ltr}.ip-location{direction:ltr;text-align:left}
+.layout{max-width:1440px;margin:12px auto 0;padding:0 26px 50px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start;direction:ltr}
+.layout main{direction:rtl}
+.layout .sidebar{direction:ltr}
+.sidebar{position:sticky;top:18px;align-self:start;background:rgba(13,12,15,.82);border:1px solid var(--line);border-radius:22px;padding:17px;backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.nav-title{font-size:10px;color:#8f8187;letter-spacing:2px;margin:4px 8px 14px;direction:ltr;text-align:left}
+.nav-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;direction:ltr;border:1px solid transparent;background:transparent;color:#cfc4c8;padding:13px 12px;border-radius:13px;margin:5px 0;transition:.25s;font-size:12px;font-weight:700}
+.nav-btn .nav-icon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#ffffff0b;font-size:15px}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(100deg,#e51b3c2b,#ffffff05);border-color:#f3294544;color:white}
+.nav-btn.active .nav-icon{background:var(--red);box-shadow:0 4px 14px #f3294544}
+.monitor{width:min(100%,360px);margin:14px auto 0 0;padding:10px 12px;border-radius:12px;background:rgba(8,7,10,.34);border:1px solid #ffffff12;direction:ltr;text-align:left}.monitor-compact{width:min(100%,360px)}
+.monitor-live{display:flex;align-items:center;gap:5px;color:#ff8799}
+.monitor-live i{width:6px;height:6px;border-radius:50%;background:#ff435d;box-shadow:0 0 8px #ff435d;display:inline-block}
+.speed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.speed-item{min-width:0;padding:10px 5px 8px;border-radius:10px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);border:1px solid #ffffff10;display:flex;align-items:center;flex-direction:column;gap:7px}
+.speed-ring{--level:8%;width:76px;height:76px;border-radius:50%;padding:4px;background:conic-gradient(from -90deg,#ff3858 0 var(--level),#ffffff14 var(--level) 100%);box-shadow:0 0 15px #ff31551c;position:relative;transition:background .5s ease}
+.speed-ring:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid #ff526522;animation:ringPulse:2.8s ease-in-out infinite}
+.speed-ring-core{width:100%;height:100%;border-radius:50%;background:#171116;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;position:relative;z-index:1}
+.speed-item strong{font-size:17px;line-height:1.1;color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.speed-item small{font-size:8px;color:#ff9aaa}
+.speed-label{font-size:8px;color:#b9aab0;letter-spacing:1px}
+.meter-dots{height:12px;display:flex;align-items:center;justify-content:center;gap:3px}
+.meter-dots i{width:3px;height:4px;border-radius:3px;background:#ff5265;opacity:.65;animation:dotMeter .9s ease-in-out infinite alternate}
+.meter-dots i:nth-child(2n){animation-delay:.2s}.meter-dots i:nth-child(3n){animation-delay:.45s}.meter-dots i:nth-child(4n){animation-delay:.65s}
+@keyframes dotMeter{from{height:3px;opacity:.35}to{height:11px;opacity:1}}
+@keyframes ringPulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.7;transform:scale(1.035)}}
+.speed-foot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:8px;color:#8f8388}
+#networkUpdated{direction:ltr;white-space:nowrap}
+.monitor-head{display:flex;justify-content:space-between;color:#9e9297;font-size:9px;margin-bottom:10px;direction:ltr}
+.monitor-line{height:3px;width:100%;position:relative;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.13);margin:13px 0}
+.monitor-line span{position:absolute;top:0;left:0;width:34%;height:100%;border-radius:10px;background:linear-gradient(90deg,transparent,#ff3654 35%,#ffb1bd 50%,#ff3654 70%,transparent);box-shadow:0 0 9px #ff3654;animation:lineTravel 2.8s ease-in-out infinite alternate}
+.monitor-line-two span{width:24%;animation-duration:3.6s;animation-delay:-1.1s;background:linear-gradient(90deg,transparent,#ff9aab 35%,#fff 50%,#ff9aab 70%,transparent)}
+@keyframes lineTravel{from{left:0}to{left:66%}}
+.sidebar-foot{color:#766b70;font-size:10px;text-align:center;margin-top:18px;direction:ltr}
+main{min-width:0}
+.hero{padding:26px 28px;border:1px solid #f329452c;border-radius:23px;background:linear-gradient(115deg,rgba(112,8,31,.42),rgba(17,14,18,.78) 58%,rgba(35,12,20,.62));box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"GW";position:absolute;right:24px;top:-35px;font-size:150px;font-weight:900;color:#ffffff06;direction:ltr}
+.hero-kicker{font-size:10px;letter-spacing:3px;color:#ff7185;direction:ltr;text-align:left}
+.hero h1{font-size:clamp(22px,3vw,34px);margin:12px 0 8px;direction:ltr;text-align:left}
+.hero p{margin:0;color:#b9aeb2;font-size:12px;line-height:2}
+.flow-status{display:flex;align-items:center;gap:8px;margin-top:20px;color:#d9cbd0;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff435d;box-shadow:0 0 12px #ff435d}
+.section{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.section-head h2{font-size:16px;margin:0}
+.section-head p{font-size:10px;color:var(--muted);margin:6px 0 0}
+.step{font-size:10px;color:#ff9aaa;background:#f3294518;border:1px solid #f3294533;padding:7px 10px;border-radius:20px;white-space:nowrap;direction:ltr}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.tile{min-height:112px;padding:15px 12px;border:1px solid #ffffff13;border-radius:16px;background:linear-gradient(145deg,#ffffff0b,#ffffff03);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:.22s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-3px);border-color:#f3294577;background:linear-gradient(145deg,#f3294520,#ffffff05)}
+.tile.selected{border-color:#ff3655;background:linear-gradient(145deg,#b50e32aa,#390b1a88);box-shadow:0 0 0 1px #ff365533,0 12px 28px #d20d3020}
+.tile-logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff;color:#161116;font-size:17px;font-weight:900;box-shadow:0 5px 16px #0004;overflow:hidden}
+.tile-logo img{width:100%;height:100%;object-fit:contain;padding:5px}.tile-logo.brand-logo{background:#fff;padding:5px}.tile-logo.brand-logo img{padding:0}
+.tile-name{font-size:11px;font-weight:700;text-align:center;line-height:1.6}
+.tile-sub{font-size:9px;color:#a99da2}
+.locations-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px}
+.location{background:transparent;border:1px solid transparent;border-radius:14px;padding:9px 5px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--text);transition:.2s}
+.location:hover{background:#ffffff08}
+.location.selected{background:#f329451c;border-color:#f3294588}.location{cursor:default}
+.flag{width:58px;height:39px;border-radius:5px;object-fit:cover;box-shadow:0 5px 15px #0006;border:1px solid #ffffff25}
+.ping{font-size:10px;color:#bcb0b5;direction:ltr}
+.ping b{color:#ff8194;font-weight:700}
+.location-note{font-size:10px;color:#92858b;margin-top:14px;line-height:1.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary,.secondary{border:0;border-radius:12px;padding:12px 19px;font-size:11px;font-weight:800;transition:.2s}
+.primary{color:white;background:linear-gradient(120deg,#ff3654,#b20d31);box-shadow:0 8px 22px #ed214333}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.primary:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.secondary{color:#e5d9de;background:#ffffff0c;border:1px solid var(--line)}
+.secondary:hover{border-color:#f3294577}
+.hidden{display:none!important}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.about-link{padding:17px;border-radius:15px;border:1px solid var(--line);background:#ffffff07;color:white;text-decoration:none;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700}
+.about-link:hover{border-color:#f3294577;background:#f3294512}
+.about-link span{font-size:20px}
+.version{margin-top:20px;color:#aaa0a4;font-size:11px}
+.version strong{color:#111;background:#e9e3e5;padding:3px 7px;border-radius:5px}
+.version em{font-style:normal;color:#82777c}
+footer{text-align:center;padding:30px 12px 12px;color:#766a70;font-size:10px;line-height:2;direction:ltr}
+footer strong{display:block;color:#e5d9de;letter-spacing:2px;font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#211319;border:1px solid #f3294566;color:white;border-radius:12px;padding:12px 18px;font-size:11px;z-index:50;transition:.25s;box-shadow:var(--shadow);max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#050407c9;backdrop-filter:blur(9px);display:grid;place-items:center;padding:18px;z-index:60}
+.modal{width:min(480px,100%);border:1px solid #f3294566;border-radius:22px;background:linear-gradient(145deg,#241017,#100e12 65%);box-shadow:0 25px 90px #000b;padding:23px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:17px}
+.close{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#ffffff0a;color:white;font-size:18px}
+.sub-info{display:grid;gap:10px}
+.info-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;background:#ffffff08;border:1px solid #ffffff0a;font-size:11px}
+.info-row span:first-child{color:#a99da2}
+.info-row strong{font-size:11px;text-align:left;direction:ltr}
+.info-row .rightval{direction:rtl;text-align:right}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
+.modal-actions button{flex:1}
+.greeting{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#26070ee8 0%,#10070beF 48%,#050407f5 100%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;place-items:center;transition:opacity .35s,visibility .35s;pointer-events:auto;padding:20px}
+.greeting.out{opacity:0;visibility:hidden}
+.greet-inner{width:min(270px,82vw);min-height:220px;padding:24px 20px;text-align:center;animation:greetpop .7s cubic-bezier(.2,.8,.2,1) both;display:grid;place-items:center;align-content:center;gap:12px;border:1px solid #ff365566;border-radius:26px;background:linear-gradient(145deg,#1c1018f5,#09080df5 72%);box-shadow:0 24px 90px #000c,0 0 42px #f3294524}
+.greet-hi{display:block;width:160px;height:160px;max-width:65vw;object-fit:contain;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:transparent}
+.greet-caption{font-size:10px;font-weight:800;letter-spacing:3px;color:#ff7188;text-shadow:0 0 18px #f3294577}
+.mobile-menu{display:none}
+@media(max-width:850px){\n  body{padding-bottom:54px}
+ .topbar{padding:15px 15px 8px;align-items:flex-start}
+ .header-info{flex:1;justify-content:flex-end}
+ .info-chip{min-width:0;max-width:190px;padding:8px 9px}
+ .info-chip .value{font-size:10px}
+ .layout{display:flex;flex-direction:column;padding:0 14px 35px;gap:14px}
+ .sidebar{position:relative;top:auto;width:100%;padding:10px;display:flex;align-items:center;gap:7px;overflow-x:auto;border-radius:16px}
+ .nav-title,.sidebar-foot{display:none}.monitor{display:block;width:min(100%,360px);min-width:0;margin:10px 0 0 auto;padding:8px}.monitor-head{font-size:8px;margin-bottom:8px}
+ .nav-btn{width:auto;min-width:max-content;margin:0;padding:9px 11px;font-size:10px}
+ .nav-btn .nav-icon{width:25px;height:25px}
+ main{width:100%}
+ .hero{padding:22px}
+ .section{padding:17px}
+}
+@media(max-width:520px){
+ .topbar{flex-wrap:wrap}
+ .brand-mark{width:40px;height:40px}
+ .header-info{width:100%;justify-content:stretch}
+ .info-chip{flex:1;max-width:none}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tile{min-height:102px;padding:12px 7px}
+ .tile-logo{width:38px;height:38px}
+ .locations-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .flag{width:54px;height:36px}
+ .about-grid{grid-template-columns:1fr}
+ .hero:after{font-size:100px;right:10px;top:-15px}
+ .hero h1{font-size:23px}
+ .section-head h2{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="greeting" id="greeting"><div class="greet-inner">
+  <img class="greet-hi" src="./assets/hi-transparent.gif" alt="HI" aria-label="خوش‌آمدگویی">
+  <div class="greet-caption">GOODWE VPN</div>
+</div></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">GW</div>
+    <div>GOODWE VPN<small>SECURE CONNECTION PLATFORM</small></div>
+  </div>
+  <div class="header-info">
+    <div class="info-chip"><div class="cap">تاریخ و ساعت ایران</div><div class="value" id="iranTime">در حال دریافت زمان...</div></div>
+    <div class="info-chip"><div class="cap">نشانی محلی</div><div class="value" id="ipInfo">در حال بررسی IP...</div></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-title">CONTROL PANEL</div>
+    <button class="nav-btn active" data-target="databases"><span class="nav-icon">▦</span>Database's</button>
+    <button class="nav-btn" data-target="engines"><span class="nav-icon">⌘</span>Engine Platform</button>
+    <button class="nav-btn" data-target="locations"><span class="nav-icon">◎</span>Locations</button>
+    <button class="nav-btn" data-target="about" aria-label="باز کردن بخش درباره ما"><span class="nav-icon">ⓘ</span>About</button>
+    <div class="sidebar-foot">GOODWE • SYSTEM 3.1.3</div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">VPN CONFIGURATOR</div>
+      <h1>Monitoring</h1>
+      <p>دیتابیس، موتور اتصال و لوکیشن موردنظر را انتخاب کنید و اشتراک کامل موتور را دریافت کنید.</p>
+      <div class="flow-status"><span class="dot"></span><span id="flowText">مرحله ۱: انتخاب دیتابیس</span></div>
+      <div class="monitor monitor-compact" id="networkMonitor" aria-live="polite">
+        <div class="monitor-head"><span>NETWORK MONITOR</span><span class="monitor-live"><i></i> LIVE</span></div>
+        <div class="speed-grid">
+          <div class="speed-item">
+            <div class="speed-ring" id="downloadGauge" style="--level:8%"><div class="speed-ring-core"><strong id="downloadSpeed">--</strong><small>Mbps</small></div></div>
+            <span class="speed-label">DOWNLOAD</span><div class="meter-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="speed-item">
+            <div class="speed-ring" id="uploadGauge" style="--level:8%"><div class="speed-ring-core"><strong id="uploadSpeed">--</strong><small>Mbps</small></div></div>
+            <span class="speed-label">UPLOAD</span><div class="meter-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="speed-item">
+            <div class="speed-ring ping-ring" id="pingGauge" style="--level:8%"><div class="speed-ring-core"><strong id="networkPing">--</strong><small>ms</small></div></div>
+            <span class="speed-label">PING</span><div class="meter-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="speed-foot"><span id="networkStatus">در حال اندازه‌گیری سرعت اتصال...</span><span id="networkUpdated">WAITING</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="databases">
+      <div class="section-head"><div><h2>Database's</h2><p>ابتدا دیتابیس موردنظر خود را انتخاب کنید.</p></div><span class="step">STEP 01</span></div>
+      <div class="tiles" id="databaseTiles"></div>
+    </section>
+
+    <section class="section hidden" id="engines">
+      <div class="section-head"><div><h2>Engine Platform</h2><p>سکوی موتور اتصال را انتخاب کنید.</p></div><span class="step">STEP 02</span></div>
+      <div class="tiles" id="engineTiles"></div>
+    </section>
+
+    <section class="section hidden" id="locations">
+      <div class="section-head"><div><h2>Locations</h2><p id="locationSubtitle">کشورهای پشتیبانی‌شده موتور انتخابی</p></div><span class="step">STEP 03</span></div>
+      <div class="locations-grid" id="locationTiles"></div>
+      <div class="location-note">پرچم‌ها کشورهای پشتیبانی‌شده این موتور را نشان می‌دهند و نیازی به انتخاب کشور نیست. پس از انتخاب موتور، ساخت لینک اشتراک را بزنید</div>
+      <div class="actions">
+        <button class="secondary" id="refreshPing">↻ پینگ مجدد</button>
+        <button class="primary" id="buildSub" disabled>ساخت لینک اشتراک</button>
+      </div>
+    </section>
+
+    <section class="section hidden" id="about">
+      <div class="section-head"><div><h2>About</h2><p>راه‌های ارتباط با GOODWE VPN</p></div><span class="step">INFO</span></div>
+      <div class="about-grid" id="aboutLinks">
+        <a class="about-link" href="https://t.me/goodwevpn" target="_blank" rel="noopener"><span>✈️</span>کانال تلگرام</a>
+        <a class="about-link" href="https://t.me/itsgoodwe" target="_blank" rel="noopener"><span>🎧</span>پشتیبانی</a>
+      </div>
+      <div class="version">Website version: <strong>3.1.3</strong> <em>(آخرین نسخه)</em></div>
+    </section>
+
+    <footer><strong>MADE BY ARTi | Secure Connection Platform</strong>© 2026 GOODWE VPN – All material and intellectual property rights of this website are reserved. </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop hidden" id="subModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">اطلاعات اشتراک</h3><button class="close" id="closeModal" aria-label="بستن">×</button></div>
+    <div class="sub-info" id="subInfo"></div>
+    <div class="modal-actions"><button class="secondary" id="cancelModal">بستن</button><button class="primary" id="copySub">کپی ساب</button></div>
+  </div>
+</div>
+
+<script>
+/*
+  اتصال GitHub:
+  این مقادیر را با مشخصات مخزن خودت جایگزین کن.
+  داخل هر پوشه Engine یک فایل متنی با لینک https اشتراک قرار بده.
+  نام فایل می‌تواند subscription.txt یا هر فایل متنی دیگری باشد.
+*/
+const GITHUB_OWNER = "goodwevpn";
+const GITHUB_REPO = "gwe";
+const GITHUB_BRANCH = "main";
+
+const databases = [
+ ["Google","google.com"],["Cloudflare","cloudflare.com"],["Fastly","fastly.com"],["Paypal","paypal.com"],
+ ["Samsung","samsung.com"],["Xbox","xbox.com"],["GoodWe","goodwe.com"],["ChatGPT","chatgpt.com"],
+ ["Alibaba","alibaba.com"],["Hetzner GmbH","hetzner.com"],["Amazon","amazon.com"],["OVH","ovh.com"]
+];
+const engines = [
+ {id:"sstp",name:"SSTP Microsoft",short:"SSTP",domain:"microsoft.com",folder:"SSTP Engine",countries:["DE","US","FR","FI","NL","IE"]},
+ {id:"hotspot",name:"Hotspot Shield",short:"HOTSPOT",domain:"hotspotshield.com",folder:"Hotspot Engine",countries:["DE","US","FR","FI","SE","CH"]},
+ {id:"argo",name:"Argo Service",short:"ARGO",domain:"argovpn.com",folder:"Argo Engine",countries:["DE","US","FI"]},
+ {id:"google",name:"Google RPD",short:"GOOGLE",domain:"google.com",folder:"Google Engine",countries:["DE","US","FR","FI","SE","NL","IT","AU","IE","AE","BE","GB"]},
+ {id:"mozilla",name:"Mozilla FOX",short:"MOZILA",domain:"firefox.com",folder:"Mozilla Engine",countries:["RS","RO","NO","DK","CY","AL","AR","BR","ES","UA"]},
+ {id:"psiphon",name:"Psiphon CDN",short:"PSIPHON",domain:"psiphon.ca",folder:"Psiphon Engine",countries:["DE","US","FR","FI","SE","CH","PL","JP","NL"]},
+ {id:"surfshark",name:"Surfshark SUI",short:"SURFSHARK",domain:"surfshark.com",folder:"Surfshark Engine",countries:["DE","US","FR","NL","RU","TR","GE","CA"]}
+];
+const countryData = {
+ DE:["Germany","🇩🇪","Germany"],US:["United States","🇺🇸","United States"],GB:["United Kingdom","🇬🇧","United Kingdom"],FR:["France","🇫🇷","France"],
+ FI:["Finland","🇫🇮","Finland"],SE:["Sweden","🇸🇪","Sweden"],CH:["Switzerland","🇨🇭","Switzerland"],
+ PL:["Poland","🇵🇱","Poland"],JP:["Japan","🇯🇵","Japan"],NL:["Netherlands","🇳🇱","Netherlands"],
+ IT:["Italy","🇮🇹","Italy"],AU:["Australia","🇦🇺","Australia"],IE:["Ireland","🇮🇪","Ireland"],
+ AE:["United Arab Emirates","🇦🇪","United Arab Emirates"],BE:["Belgium","🇧🇪","Belgium"],RU:["Russia","🇷🇺","Russia"],TR:["Turkey","🇹🇷","Turkey"],
+ GE:["Georgia","🇬🇪","Georgia"],CA:["Canada","🇨🇦","Canada"],AL:["Albania","🇦🇱","Albania"],AR:["Argentina","🇦🇷","Argentina"],BR:["Brazil","🇧🇷","Brazil"],
+ CY:["Cyprus","🇨🇾","Cyprus"],DK:["Denmark","🇩🇰","Denmark"],NO:["Norway","🇳🇴","Norway"],ES:["Spain","🇪🇸","Spain"],RS:["Serbia","🇷🇸","Serbia"],UA:["Ukraine","🇺🇦","Ukraine"],
+ RO:["Romania","🇷🇴","Romania"],
+};
+let selectedDatabase=null,selectedEngine=null,selectedLocation=null,currentSubscription="";
+const $=id=>document.getElementById(id);
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+function showSection(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("hidden",s.id!==id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.target===id));}
+function scrollToSection(id){showSection(id);$(id).scrollIntoView({behavior:"smooth",block:"start"});}
+function makeLogo(domain){return `<div class="tile-logo brand-logo"><img src="https://www.google.com/s2/favicons?domain=${domain}&sz=128" alt="" loading="lazy" onerror="this.style.display='none'"></div>`}
+function renderDatabases(){
+ $("databaseTiles").innerHTML=databases.map(([name,domain],i)=>`<button class="tile ${selectedDatabase===name?"selected":""}" data-db="${i}">${makeLogo(domain)}<span class="tile-name">${name}</span></button>`).join("");
+ $("databaseTiles").querySelectorAll("[data-db]").forEach(btn=>btn.addEventListener("click",()=>{
+   selectedDatabase=databases[Number(btn.dataset.db)][0];renderDatabases();renderEngines();
+   $("engines").classList.remove("hidden");$("flowText").textContent="مرحله ۲: انتخاب موتور اتصال";
+   setTimeout(()=>scrollToSection("engines"),130);
+ }));
+}
+function renderEngines(){
+ $("engineTiles").innerHTML=engines.map(e=>`<button class="tile ${selectedEngine?.id===e.id?"selected":""}" data-engine="${e.id}">${makeLogo(e.domain)}<span class="tile-name">${e.name}</span></button>`).join("");
+ $("engineTiles").querySelectorAll("[data-engine]").forEach(btn=>btn.addEventListener("click",()=>{
+   selectedEngine=engines.find(e=>e.id===btn.dataset.engine);selectedLocation=null;renderEngines();renderLocations();
+   $("locations").classList.remove("hidden");$("flowText").textContent="مرحله ۳: مشاهده کشورهای موتور "+selectedEngine.name;
+   setTimeout(()=>scrollToSection("locations"),130);
+ }));
+}
+function flagUrl(code){return `https://flagcdn.com/w160/${code.toLowerCase()}.png`}
+function randomPing(){return Math.floor(80+Math.random()*221)}
+function renderLocations(){
+ if(!selectedEngine)return;
+ $("locationSubtitle").textContent=`کشورهای پشتیبانی‌شده ${selectedEngine.name}`;
+ $("locationTiles").innerHTML=selectedEngine.countries.map(code=>{
+  const c=countryData[code],ping=randomPing();
+  return `<div class="location" title="${c[0]}"><img class="flag" src="${flagUrl(code)}" alt="${c[0]}" loading="lazy"><span class="ping"><b>${ping}</b> ms</span></div>`;
+ }).join("");
+ $("buildSub").disabled=false;
+ $("buildSub").textContent="ساخت لینک اشتراک";
+}
+$("refreshPing").addEventListener("click",()=>{renderLocations();toast("مقادیر پینگ بروزرسانی شدند.");});
+async function fetchSubscription(engine){
+ if(GITHUB_OWNER==="YOUR_GITHUB_USERNAME"||GITHUB_REPO==="YOUR_REPOSITORY"){
+   throw new Error("ابتدا آدرس مخزن GitHub در ابتدای فایل تنظیم شود.");
+ }
+ const api=`https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/contents/${encodeURIComponent(engine.folder)}?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
+ const response=await fetch(api,{headers:{Accept:"application/vnd.github+json"}});
+ if(!response.ok)throw new Error(response.status===404?"پوشه موتور در GitHub پیدا نشد.":"دریافت فایل‌های GitHub ناموفق بود.");
+ const files=await response.json();
+ const candidates=files.filter(f=>f.type==="file"&&(/\.(txt|conf|sub|url)$/i.test(f.name)||f.name.toLowerCase().includes("subscription")));
+ for(const file of candidates){
+   const r=await fetch(file.download_url);if(!r.ok)continue;
+   const body=(await r.text()).trim();
+   const match=body.match(/https:\/\/[^\s"'<>]+/i);
+   if(match)return match[0].replace(/[),;]+$/,"");
+ }
+ throw new Error("داخل پوشه موتور، فایل متنی دارای لینک https اشتراک پیدا نشد.");
+}
+$("buildSub").addEventListener("click",async()=>{
+ if(!selectedEngine)return;
+ const btn=$("buildSub");btn.disabled=true;btn.textContent="در حال دریافت ساب...";
+ try{
+   currentSubscription=await fetchSubscription(selectedEngine);
+   const db=databases.find(d=>d[0]===selectedDatabase);
+   const countries=selectedEngine.countries.map(code=>countryData[code][1]+" "+countryData[code][0]).join("، ");
+   $("subInfo").innerHTML=`
+    <div class="info-row"><span>موتور</span><strong class="rightval">${selectedEngine.name}</strong></div>
+    <div class="info-row"><span>دیتابیس</span><strong class="rightval">${db?db[0]:"—"}</strong></div>
+    <div class="info-row"><span>لوکیشن‌های اشتراک</span><strong class="rightval">${countries}</strong></div>
+    <div class="info-row"><span>حجم</span><strong>نامحدود</strong></div>
+    <div class="info-row"><span>کاربر</span><strong>یک دستگاه</strong></div>
+    <div class="info-row"><span>تاریخ</span><strong>نامحدود</strong></div>`;
+   $("subModal").classList.remove("hidden");
+ }catch(err){toast(err.message||"خطا در دریافت اشتراک.");}
+ finally{btn.disabled=false;btn.textContent="ساخت لینک اشتراک";}
+});
+function closeModal(){$("subModal").classList.add("hidden")}
+$("closeModal").addEventListener("click",closeModal);$("cancelModal").addEventListener("click",closeModal);
+$("subModal").addEventListener("click",e=>{if(e.target===$("subModal"))closeModal()});
+$("copySub").addEventListener("click",async()=>{
+ if(!currentSubscription)return;
+ try{await navigator.clipboard.writeText(currentSubscription);toast("لینک کامل اشتراک کپی شد.");closeModal();}
+ catch(e){const t=document.createElement("textarea");t.value=currentSubscription;document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();if(ok){toast("لینک کامل اشتراک کپی شد.");closeModal()}else toast("کپی خودکار ممکن نشد؛ دسترسی Clipboard را بررسی کنید.")}
+});
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>scrollToSection(btn.dataset.target)));
+function updateIranTime(){
+ try{$("iranTime").textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",day:"numeric",month:"long",year:"numeric"}).format(new Date())}
+ catch(e){$("iranTime").textContent="زمان ایران"}
+}
+async function loadIp(){
+ try{
+  const r=await fetch("https://ipwho.is/");
+  const d=await r.json();
+  if(!d.success)throw new Error();
+  const flag=d.country_code?`<img class="ip-flag" src="${flagUrl(d.country_code)}" alt="پرچم ${d.country_code}">`:"";
+  $("ipInfo").innerHTML=`<div class="ipline">${flag}<span class="ip-address">${d.ip||"—"} (${d.country_code||"—"})</span></div><div class="ip-location">${d.country||"—"}، ${d.city||"—"}</div>`;
+ }catch(e){$("ipInfo").textContent="اطلاعات IP در دسترس نیست"}
+}
+let networkTestBusy = false;
+let liveDisplayFrame = 0;
+const liveTargets = {download:0, upload:0, ping:0};
+const liveShown = {download:0, upload:0, ping:0};
+function animateLiveReadouts(){
+  const fields=[
+    ["download","downloadSpeed",1],
+    ["upload","uploadSpeed",1],
+    ["ping","networkPing",0]
+  ];
+  for(const [key,id,decimals] of fields){
+    const el=$(id);
+    if(!el)continue;
+    const target=liveTargets[key];
+    // Smoothly approach the latest measured value; repaint at the display refresh rate.
+    liveShown[key] += (target-liveShown[key])*0.16;
+    if(Math.abs(target-liveShown[key])<0.015)liveShown[key]=target;
+    el.textContent=liveShown[key].toFixed(decimals);
+  }
+  liveDisplayFrame=requestAnimationFrame(animateLiveReadouts);
+}
+if(!liveDisplayFrame && typeof requestAnimationFrame==="function"){
+  liveDisplayFrame=requestAnimationFrame(animateLiveReadouts);
+}
+async function measureNetwork(){
+  const status=$("networkStatus"),updated=$("networkUpdated");
+  const down=$("downloadSpeed"),up=$("uploadSpeed"),ping=$("networkPing");
+  if(!status||!down||!up||!ping||networkTestBusy)return;
+  networkTestBusy=true;
+  status.textContent="در حال نمونه‌برداری زنده...";
+  const base="https://speed.cloudflare.com";
+  const setGauge=(id,value,max)=>{
+    const el=$(id);
+    if(el)el.style.setProperty("--level",Math.max(4,Math.min(100,(value/max)*100)).toFixed(0)+"%");
+  };
+  try{
+    // Small repeated samples keep the display responsive while limiting data use.
+    const pingStart=performance.now();
+    const pingResponse=await fetch(base+"/__down?bytes=0&cache="+Date.now(),{cache:"no-store"});
+    if(!pingResponse.ok)throw new Error("ping unavailable");
+    await pingResponse.arrayBuffer();
+    const pingMs=Math.max(1,Math.round(performance.now()-pingStart));
+    liveTargets.ping=pingMs;
+    setGauge("pingGauge",Math.max(0,200-pingMs),200);
+
+    const bytes=32000;
+    const start=performance.now();
+    const response=await fetch(base+"/__down?bytes="+bytes+"&cache="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("download unavailable");
+    const data=await response.arrayBuffer();
+    const seconds=Math.max((performance.now()-start)/1000,0.02);
+    const downloadMbps=data.byteLength*8/seconds/1000000;
+    liveTargets.download=downloadMbps;
+    setGauge("downloadGauge",downloadMbps,100);
+
+    const uploadBytes=16000;
+    const payload=new Blob([new Uint8Array(uploadBytes)]);
+    const upStart=performance.now();
+    const upResponse=await fetch(base+"/__up?cache="+Date.now(),{
+      method:"POST",body:payload,cache:"no-store"
+    });
+    if(!upResponse.ok)throw new Error("upload unavailable");
+    await upResponse.text();
+    const upSeconds=Math.max((performance.now()-upStart)/1000,0.02);
+    const uploadMbps=uploadBytes*8/upSeconds/1000000;
+    liveTargets.upload=uploadMbps;
+    setGauge("uploadGauge",uploadMbps,50);
+
+    status.textContent="تست پیوسته شبکه؛ نمونه‌گیری با بیشترین سرعت ممکن";
+    updated.textContent=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  }catch(e){
+    status.textContent="تست شبکه موقتاً در دسترس نیست";
+    updated.textContent="RETRYING";
+    liveTargets.download=0;liveTargets.upload=0;liveTargets.ping=0;
+  }finally{
+    networkTestBusy=false;
+    // Retry after 1 ms; actual sampling speed is limited by network/server response time.
+    setTimeout(measureNetwork,1);
+  }
+}
+renderDatabases();updateIranTime();setInterval(updateIranTime,1000);loadIp();
+measureNetwork();
+setTimeout(()=>$("greeting").classList.add("out"),3000);
+</script>
+</body>
+</html>
