@@ -1,5 +1,9 @@
-<h1 align="center">
-  <img src="https://placehold.co/64x64/ff1744/ffffff.png?text=GW" width="32" style="border-radius:50%;vertical-align:middle;">
-  <span style="color:#ff1744">GOODWE VPN</span>
-  <span style="color:#888;font-size:14px">- v3.1.4</span>
-</h1>
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="64" viewBox="0 0 510 64">
+  <circle cx="32" cy="32" r="29" fill="#e50932"/>
+  <text x="32" y="39" text-anchor="middle"
+        font-family="Arial" font-size="19" font-weight="bold" fill="#fff">GW</text>
+  <text x="72" y="43" font-family="Arial" font-size="38"
+        font-weight="bold" fill="#ff1744">GOODWE VPN</text>
+  <text x="365" y="40" font-family="Arial" font-size="15"
+        fill="#888888">- v3.1.4</text>
+</svg>
