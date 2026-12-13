@@ -2,8 +2,14 @@
   <img src="assets/goodwe-title.svg" alt="GOODWE VPN v3.1.4">
 </p>
 
-  <b>**Secure Connection Platform**</b>
-  <br>
+  <p align="center">
+  <a href="https://t.me/goodwevpn">
+    <img
+      src="https://readme-typing-svg.herokuapp.com?font=Vazirmatn&size=15&duration=1000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=150&height=35&lines=%D9%88%D8%B1%D9%88%D8%AF+%D8%A8%D9%87+%DA%A9%D8%A7%D9%86%D8%A7%D9%84"
+      alt="ورود به کانال"
+    />
+  </a>
+</p>
 
 
 > گوود یک پروژه مبتنی بر سورس موتورهای مختلف VPN است که با تمرکز بر امنیت بالا، شناسایی و تبدیل فوری سورس موتورها به Subscription سازگار با V2Ray توسعه داده شده است.
