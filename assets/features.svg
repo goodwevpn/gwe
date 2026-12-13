@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="300" viewBox="0 0 850 300">
   <text x="825" y="32" text-anchor="end"
-        font-family="Arial" font-size="32" font-weight="bold" fill="#ff9800">امکانات وبسایت</text>
+        font-family="Arial" font-size="43" font-weight="bold" fill="#ff9800">امکانات وبسایت</text>
 
-  <g font-family="Arial" font-size="25" font-weight="bold">
+  <g font-family="Arial" font-size="32" font-weight="bold">
     <circle cx="815" cy="75" r="13" fill="#ffffff"/>
     <text x="815" y="81" text-anchor="middle" fill="#222">1</text>
     <text x="785" y="81" text-anchor="end" fill="#ffffff">VPN پشتیبانی از چندین سورس</text>
