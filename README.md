@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/features.svg" width="100%" alt="امکانات وبسایت GOODWE VPN">
+  <img src="assets/features.svg" width="100%" alt="امکانات وبسایت">
 </p>
   
   **<b>GOODWE VPN | Secure Connection Platform</b>**
