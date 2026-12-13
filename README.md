@@ -1,9 +1,6 @@
 <p align="left">
   <img src="assets/goodwe-title.svg" alt="GOODWE VPN v3.1.4">
 </p>
-<p align="center">
-  <img src="assets/goodwe-banner.png" width="100%" alt="GOODWE VPN">
-</p>
 
 **Screenshots**
 <p align="center">
