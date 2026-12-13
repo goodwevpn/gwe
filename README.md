@@ -2,18 +2,15 @@
   <img src="assets/goodwe-title.svg" alt="GOODWE VPN v3.1.4">
 </p>
 
-  <p align="center">
+<p align="center">
   <a href="https://t.me/goodwevpn">
-    <table>
-      <tr>
-        <td align="center" bgcolor="#182B40" cellpadding="12">
-          <img src="https://cdn.simpleicons.org/telegram/26A5E4"
-               width="22" height="22" />
-          &nbsp;&nbsp;
-          <b>ورود به کانال</b>
-        </td>
-      </tr>
-    </table>
+    <img
+      src="https://placehold.co/120x120/182B40/FFFFFF?text=%E2%9C%88%0A%D9%88%D8%B1%D9%88%D8%AF+%D8%A8%D9%87+%DA%A9%D8%A7%D9%86%D8%A7%D9%84"
+      width="120"
+      height="120"
+      alt="ورود به کانال تلگرام"
+      style="border: 3px solid #26A5E4; border-radius: 18px;"
+    />
   </a>
 </p>
 
