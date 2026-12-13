@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
+<p align="center">
   <a href="https://t.me/goodwevpn">
-    <img src="https://img.shields.io/badge/%E2%80%8E%E2%80%8E%E2%80%8E-%E2%80%8E%D9%88%D8%B1%D9%88%D8%AF%20%D8%A8%D9%87%20%DA%A9%D8%A7%D9%86%D8%A7%D9%84-182B40?style=flat&logo=telegram&logoColor=26A5E4&labelColor=182B40"
-         alt="ورود به کانال تلگرام"
-         height="34">
+    <img src="https://raw.githubusercontent.com/goodwevpn/gwe/main/assets/telegram-channel.svg"
+         alt="ورود به کانال تلگرام" height="44">
   </a>
 </p>
 
