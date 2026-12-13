@@ -1,4 +1,4 @@
-**GOODWE VPN** - v3.1.4
+#**GOODWE VPN** - v3.1.4
 <p align="center">
   <img src="assets/goodwe-banner.png" width="100%" alt="GOODWE VPN">
 </p>
