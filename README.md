@@ -2,13 +2,7 @@
   <img src="assets/goodwe-title.svg" alt="GOODWE VPN v3.1.4">
 </p>
 
-<p align="center">
-<p align="center">
-  <a href="https://t.me/goodwevpn">
-    <img src="https://raw.githubusercontent.com/goodwevpn/gwe/main/assets/telegram-channel.svg"
-         alt="ورود به کانال تلگرام" height="44">
-  </a>
-</p>
+[![Telegram Channel](https://img.shields.io/badge/Telegram-Channel-26A5E4?logo=telegram&logoColor=white)](https://t.me/goodwevpn)
 
 > گوود یک پروژه مبتنی بر سورس موتورهای مختلف VPN است که با تمرکز بر امنیت بالا، شناسایی و تبدیل فوری سورس موتورها به Subscription سازگار با V2Ray توسعه داده شده است.
 این پروژه از لوکیشن‌های معتبر موتورهایی مانند Hotspot، Psiphon، Argo، SSTP، Surfshark، Mozilla، Google و Aether بهره می‌برد و با استفاده از دیتابیس‌های معتبر Google، Cloudflare، Microsoft و سایر منابع، بستری سریع و یکپارچه برای تولید و مدیریت کانفیگ‌های VPN فراهم می‌کند.
