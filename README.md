@@ -4,10 +4,16 @@
 
   <p align="center">
   <a href="https://t.me/goodwevpn">
-    <img
-      src="https://readme-typing-svg.herokuapp.com?font=Vazirmatn&size=15&duration=1000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=150&height=35&lines=%D9%88%D8%B1%D9%88%D8%AF+%D8%A8%D9%87+%DA%A9%D8%A7%D9%86%D8%A7%D9%84"
-      alt="ورود به کانال"
-    />
+    <table>
+      <tr>
+        <td align="center" bgcolor="#182B40" cellpadding="12">
+          <img src="https://cdn.simpleicons.org/telegram/26A5E4"
+               width="22" height="22" />
+          &nbsp;&nbsp;
+          <b>ورود به کانال</b>
+        </td>
+      </tr>
+    </table>
   </a>
 </p>
 
