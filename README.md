@@ -1,8 +1,9 @@
-<h1 align="center">
-  <img src="https://placehold.co/64x64/ff1744/ffffff.png?text=GW" width="32" style="border-radius:50%;vertical-align:middle;">
-  <span style="color:#ff1744">GOODWE VPN</span>
-  <span style="color:#888;font-size:14px">v3.1.4</span>
-</h1>
+<p align="left">
+  <img src="https://api.dicebear.com/9.x/initials/svg?seed=GW&backgroundColor=e50932&textColor=ffffff&radius=50"
+       width="38" height="38" align="absmiddle">
+  <strong style="color:#ff1744;font-size:28px;">GOODWE VPN</strong>
+  <span style="color:#888888;font-size:13px;">- v3.1.4</span>
+</p>
 <p align="center">
   <img src="assets/goodwe-banner.png" width="100%" alt="GOODWE VPN">
 </p>
