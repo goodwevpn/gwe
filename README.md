@@ -2,7 +2,7 @@
   <img src="assets/goodwe-title.svg" alt="GOODWE VPN v3.1.4">
 </p>
 
-  <b>**GOODWE VPN | Secure Connection Platform**</b>
+  <b>**Secure Connection Platform**</b>
   <br>
 
 
