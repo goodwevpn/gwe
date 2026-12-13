@@ -4,9 +4,9 @@
 
 **Screenshots**
 <p align="center">
-  <img src="assets/dashboard-about.jpg" width="32%">
-  <img src="assets/dashboard-locations.jpg" width="32%">
-  <img src="assets/dashboard-engine.jpg" width="32%">
+  <img src="assets/dashboard-about.jpg" width="32%"> •
+  <img src="assets/dashboard-locations.jpg" width="32%"> •
+  <img src="assets/dashboard-engine.jpg" width="32%"> •
 </p><p align="center">
   <img src="assets/dashboard-databases.jpg" width="32%">
 </p><p align="center">
