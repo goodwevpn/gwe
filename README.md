@@ -1,8 +1,7 @@
 <h1 align="center">
-  <img src="https://api.dicebear.com/9.x/initials/svg?seed=GW&backgroundColor=e50932&textColor=ffffff&radius=50"
-       width="38" height="38" style="vertical-align:middle;">
-  <span style="color:#ff1744;">GOODWE VPN</span>
-  <span style="color:#888888; font-size:14px;">- v3.1.4</span>
+  <img src="https://img.shields.io/badge/GW-FF1744?style=for-the-badge" height="28">
+  <span style="color:#ff1744">GOODWE VPN</span>
+  <span style="color:#888888;font-size:14px">v3.1.4</span>
 </h1>
 <p align="center">
   <img src="assets/goodwe-banner.png" width="100%" alt="GOODWE VPN">
