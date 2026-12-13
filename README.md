@@ -3,7 +3,7 @@
   <img src="assets/goodwe-banner.png" width="100%" alt="GOODWE VPN">
 </p>
 
-**Screenshots WEB**
+**Screenshots**
 <p align="center">
   <img src="assets/dashboard-about.jpg" width="32%">
   <img src="assets/dashboard-locations.jpg" width="32%">
