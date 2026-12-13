@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="300" viewBox="0 0 850 300">
+  <text x="825" y="32" text-anchor="end"
+        font-family="Arial" font-size="23" font-weight="bold" fill="#ff9800">امکانات وبسایت</text>
+
+  <g font-family="Arial" font-size="17" font-weight="bold">
+    <circle cx="815" cy="75" r="13" fill="#ffffff"/>
+    <text x="815" y="81" text-anchor="middle" fill="#222">1</text>
+    <text x="785" y="81" text-anchor="end" fill="#ffffff">VPN پشتیبانی از چندین سورس</text>
+
+    <circle cx="815" cy="120" r="13" fill="#ffeb3b"/>
+    <text x="815" y="126" text-anchor="middle" fill="#222">2</text>
+    <text x="785" y="126" text-anchor="end" fill="#ffeb3b">Subscription شناسایی و تبدیل سرور هر موتور به</text>
+
+    <circle cx="815" cy="165" r="13" fill="#00c853"/>
+    <text x="815" y="171" text-anchor="middle" fill="#222">3</text>
+    <text x="785" y="171" text-anchor="end" fill="#00c853">Websocket پشتیبانی از</text>
+
+    <circle cx="815" cy="210" r="13" fill="#c6ff00"/>
+    <text x="815" y="216" text-anchor="middle" fill="#222">4</text>
+    <text x="785" y="216" text-anchor="end" fill="#c6ff00">ساخت ساب فوری با کشورهای معتبر</text>
+
+    <circle cx="815" cy="255" r="13" fill="#80d8ff"/>
+    <text x="815" y="261" text-anchor="middle" fill="#222">5</text>
+    <text x="785" y="261" text-anchor="end" fill="#80d8ff">بروزرسانی دیتابیس‌ها هر ۲۴ ساعت</text>
+  </g>
+</svg>
