@@ -1,5 +1,7 @@
 <h1 align="center">
-  GOODWE VPN <sub>v3.1.4</sub>
+  <img src="https://placehold.co/64x64/ff1744/ffffff.png?text=GW" width="32" style="border-radius:50%;vertical-align:middle;">
+  <span style="color:#ff1744">GOODWE VPN</span>
+  <span style="color:#888;font-size:14px">v3.1.4</span>
 </h1>
 <p align="center">
   <img src="assets/goodwe-banner.png" width="100%" alt="GOODWE VPN">
