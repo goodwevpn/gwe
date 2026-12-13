@@ -1,7 +1,9 @@
 <p align="left">
   <img src="assets/goodwe-title.svg" alt="GOODWE VPN v3.1.4">
 </p>
+
 <div dir="rtl" align="right">
+  
 | امکانات وبسایت |
 |---|
 | پشتیبانی از چندین پلتفرم معتبر |
@@ -9,6 +11,7 @@
 | پشتیبانی از websocket |
 | ساخت ساب فوری با کشورهای معتبر |
 | بروزرسانی دیتابیس‌ها هر ۲۴ ساعت |
+
 </div>
   
   **<b>GOODWE VPN | Secure Connection Platform</b>**
