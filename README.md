@@ -23,7 +23,7 @@
 </tr>
 <tr>
 <td><img src="https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128" width="22" height="22" align="absmiddle"> Cloudflare</td>
-<td><img src="https://www.google.com/s2/favicons?domain=express.com&sz=128" width="22" height="22" align="absmiddle">Express VPN</td>
+<td><img src="https://www.google.com/s2/favicons?domain=expressvpn.com&sz=128" width="22" height="22" align="absmiddle">Express VPN</td>
 <td><img src="https://flagcdn.com/w40/de.png" width="22" height="15"> <img src="https://flagcdn.com/w40/us.png" width="22" height="15"> <img src="https://flagcdn.com/w40/fr.png" width="22" height="15"> <img src="https://flagcdn.com/w40/no.png" width="22" height="15"></td>
 </tr>
 <tr>
