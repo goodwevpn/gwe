@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10090c">
-<title>GOODWE VPN | 3.1.4</title>
+<title>GOODWE VPN | 3.1.5</title>
 <style>
 :root{
   --bg:#09090c;--panel:rgba(22,18,22,.78);--panel2:rgba(34,22,27,.76);
@@ -280,7 +280,7 @@ const databases = [
 ];
 const engines = [
  {id:"sstp",name:"SSTP Microsoft",short:"SSTP",domain:"microsoft.com",folder:"SSTP Engine",countries:["DE","US","FR","FI","NL","IE"]},
- {id:"aether",name:"Aether Core",short:"AETHER",domain:"aether.cx",folder:"Aether Engine",countries:["DE","US","FR","NO"]},
+ {id:"express",name:"Express VPN",short:"Express",domain:"expressvpn.com",folder:"Express Engine",countries:["DE","US","FR","NO","AT","BG","EG","GR","ES","ID","LV"]},
  {id:"hotspot",name:"Hotspot Shield",short:"HOTSPOT",domain:"hotspotshield.com",folder:"Hotspot Engine",countries:["DE","US","FR","FI","SE","CH","CZ","QA"]},
  {id:"argo",name:"Argo Service",short:"ARGO",domain:"argovpn.com",folder:"Argo Engine",countries:["DE","US","FI"]},
  {id:"google",name:"Google RPD",short:"GOOGLE",domain:"google.com",folder:"Google Engine",countries:["DE","US","FR","FI","SE","NL","IT","AU","IE","AE","BE","GB"]},
@@ -296,7 +296,8 @@ const countryData = {
  AE:["United Arab Emirates","🇦🇪","United Arab Emirates"],BE:["Belgium","🇧🇪","Belgium"],RU:["Russia","🇷🇺","Russia"],TR:["Turkey","🇹🇷","Turkey"],
  GE:["Georgia","🇬🇪","Georgia"],CA:["Canada","🇨🇦","Canada"],AL:["Albania","🇦🇱","Albania"],AR:["Argentina","🇦🇷","Argentina"],BR:["Brazil","🇧🇷","Brazil"],
  CY:["Cyprus","🇨🇾","Cyprus"],DK:["Denmark","🇩🇰","Denmark"],NO:["Norway","🇳🇴","Norway"],ES:["Spain","🇪🇸","Spain"],RS:["Serbia","🇷🇸","Serbia"],UA:["Ukraine","🇺🇦","Ukraine"],
- RO:["Romania","🇷🇴","Romania"],CZ:["Czechia","🇨🇿","Czechia"],QA:["Qatar","🇶🇦","Qatar"],
+ RO:["Romania","🇷🇴","Romania"],CZ:["Czechia","🇨🇿","Czechia"],QA:["Qatar","🇶🇦","Qatar"],GR:["Greece","🇬🇷","Greece"],ID:["Indonesia","🇮🇩","Indonesia"],GR:["Egypt","🇪🇬","Egypt"],
+ GR:["Austria","🇦🇹","Austria"],BG:["Bulgaria","🇧🇬","Bulgaria"],LV:["Latvia","🇱🇻","Latvia"]
 };
 let selectedDatabase=null,selectedEngine=null,selectedLocation=null,currentSubscription="";
 const $=id=>document.getElementById(id);
